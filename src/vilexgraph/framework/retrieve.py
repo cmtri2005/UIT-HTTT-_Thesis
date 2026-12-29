@@ -92,19 +92,22 @@ class RetrievalCache:
         if path is None:
             return
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(path)
+        self.db = sqlite3.connect(path, timeout=120)   # r1/r2 run in parallel and share this cache (v4)
         self.db.execute("CREATE TABLE IF NOT EXISTS hits (key TEXT PRIMARY KEY, payload TEXT)")
         self.db.commit()
 
     @staticmethod
     def key(spec: SystemSpec, question: str, as_of: str, *, fast: bool = False) -> str:
-        # Versioned: v2 entries predate the 12/11/2026 change that keeps a command after its
-        # acting document lapses (graphx._ISSUED); bump again whenever expansion logic changes.
-        signature = json.dumps(["retrieval-v3", fast, spec.layer, spec.temporal, spec.context,
+        # v4 uses the instruction's own effective date, including deferred starts;
+        # earlier entries used the actor's document date and must not be reused.
+        signature = json.dumps(["retrieval-v4", fast, spec.layer, spec.temporal, spec.context,
                                 spec.k, spec.lexical,
                                 spec.dense, spec.rerank, spec.expand, spec.expand_edges,
                                 question, as_of if spec.temporal != "none" or spec.expand else None]
-                               + ([spec.rerank_model, spec.pool] if spec.rerank_model else []),
+                               + ([spec.rerank_model, spec.pool] if spec.rerank_model else [])
+                               # Appended only when on, so every existing key stays byte-identical.
+                               + (["query_expansion"] if getattr(spec, "query_expansion", False) else [])
+                               + (["ppr"] if getattr(spec, "ppr", False) else []),
                                ensure_ascii=False)
         return hashlib.sha256(signature.encode()).hexdigest()
 
@@ -274,7 +277,8 @@ class Dense:
         if not self.shards:
             raise RuntimeError(f"{path} has no shard-*.npy; run scripts/eval/embed_corpus.py")
         self.starts = np.cumsum([0] + [len(x) for x in self.shards])
-        self.encode = encode or self._model()
+        self._default_encoder = encode is None
+        self.encode = self._model() if self._default_encoder else encode
         # Only the latest question: dates/tiers reuse exact scores without an
         # unbounded cache of million-element arrays. This instance owns its shards.
         self._question, self._scores = None, None
@@ -300,10 +304,15 @@ class Dense:
         if k <= 0:
             return []
         if question != self._question:
-            import torch     # ships with sentence-transformers
-            # Keep the existing fp32 arithmetic; fp16 can reorder near-ties.
-            q = torch.from_numpy(np.asarray(self.encode(question), dtype=np.float32))
-            scores = torch.cat([torch.from_numpy(shard).float() @ q for shard in self.shards]).numpy()
+            vector = np.asarray(self.encode(question), dtype=np.float32)
+            if self._default_encoder:
+                import torch     # the default SentenceTransformer requires it
+                # Preserve production fp32 arithmetic; fp16 can reorder near-ties.
+                q = torch.from_numpy(vector)
+                scores = torch.cat([torch.from_numpy(shard).float() @ q for shard in self.shards]).numpy()
+            else:
+                # Injected NumPy encoders do not require the optional model stack.
+                scores = np.concatenate([np.asarray(shard, dtype=np.float32) @ vector for shard in self.shards])
             self._question, self._scores = question, scores
         scores = self._scores
         clause, params = predicate(tier, as_of)
@@ -348,7 +357,8 @@ def pool_spec(spec: SystemSpec) -> SystemSpec:
 
     Sharing that cache entry lets one `--hybrid --k <pool>` retrieval feed every reranker tried on it.
     """
-    return spec.variant(spec.name, k=spec.pool, rerank=False, rerank_model="", pool=0, expand=0)
+    # PPR runs after the cut, so its pool is the plain hybrid pool and is shared with that system.
+    return spec.variant(spec.name, k=spec.pool, rerank=False, rerank_model="", pool=0, expand=0, ppr=False)
 
 
 class Reranker:
@@ -409,8 +419,12 @@ class Search:
 
 
 def searcher(corpus, spec: SystemSpec, cache: "RetrievalCache | None" = None, *,
-             fast: bool = False, dense: Dense | None = None, rerank_scores: Path | None = None):
-    """The search callable for one system: `(question, as_of) -> [Hit, ...]`."""
+             fast: bool = False, dense: Dense | None = None, rerank_scores: Path | None = None,
+             expansions=None):
+    """The search callable for one system: `(question, as_of) -> [Hit, ...]`.
+
+    `expansions` is an `expansion.ExpansionStore`; only systems with `query_expansion` use it.
+    """
     if not spec.retrieves:
         raise ValueError(f"{spec.name} does not retrieve")
     if spec.lexical and not corpus.lexical:
@@ -427,8 +441,10 @@ def searcher(corpus, spec: SystemSpec, cache: "RetrievalCache | None" = None, *,
                     else Reranker(spec.rerank_model))
     if spec.dense and dense is None:
         raise RuntimeError(f"{spec.name} needs the embeddings: pass --embed <dir>")
+    if getattr(spec, "query_expansion", False) and expansions is None:
+        raise RuntimeError(f"{spec.name} expands queries: pass an expansion store")
     graph = None
-    if spec.expand:
+    if spec.expand or getattr(spec, "ppr", False):
         from .graphx import Graph  # late: graphx imports Hit from this module
         graph = Graph(corpus)
 
@@ -452,7 +468,18 @@ def searcher(corpus, spec: SystemSpec, cache: "RetrievalCache | None" = None, *,
         if spec.lexical and spec.dense:
             pool_key = RetrievalCache.key(pool_spec(spec), question, as_of, fast=fast) if cache and reranker else None
             found = cache.get(pool_key) if pool_key else None
-            if found is None:
+            if found is None and getattr(spec, "query_expansion", False):
+                from .expansion import fuse_many
+                rankings = []
+                for query in expansions.queries(question):
+                    rankings.append(lexical(corpus, query, as_of, layer=spec.layer, tier=spec.temporal,
+                                            context=spec.context, k=depth, fast=fast))
+                    rankings.append(dense.search(corpus, query, as_of, layer=spec.layer,
+                                                 tier=spec.temporal, k=depth))
+                found = fuse_many(rankings, depth)
+                if pool_key:
+                    cache.put(pool_key, found)
+            elif found is None:
                 lexical_hits = lexical(corpus, question, as_of, layer=spec.layer, tier=spec.temporal,
                                        context=spec.context, k=depth, fast=fast)
                 dense_hits = dense.search(corpus, question, as_of, layer=spec.layer,
@@ -468,7 +495,10 @@ def searcher(corpus, spec: SystemSpec, cache: "RetrievalCache | None" = None, *,
                             context=spec.context, k=spec.k, fast=fast)
         if reranker is not None:
             found = reranker.rerank(corpus, question, found, k=spec.k, context=spec.context)
-        if graph is not None:
+        if getattr(spec, "ppr", False):
+            from .expansion import ppr_rank
+            found = ppr_rank(graph, found, spec.k)
+        elif graph is not None:
             from .graphx import expand
             initial = None
             if spec.expand_edges == "rel_up":

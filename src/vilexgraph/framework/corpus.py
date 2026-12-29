@@ -38,14 +38,17 @@ Usage:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
+from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
 
 ANCESTOR_LEVELS = ("Part", "Chapter", "Section", "Subsection", "Article")
 HEADING_CHARS = 150          # an ancestor contributes its heading, never its body
 BATCH = 20_000
+INDEX_SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS units (
@@ -58,6 +61,7 @@ CREATE TABLE IF NOT EXISTS units (
     ordinal      INTEGER,                -- layer B only
     local_from   TEXT,                   -- tier `version`: the chain's own window
     local_to     TEXT,
+    instruction_from TEXT,              -- event commencement, independent of the actor's dates
     text         TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS prop_iv (     -- tier `propagated`; several disjoint windows allowed (C7)
@@ -151,12 +155,55 @@ def _rows(path: Path):
             yield json.loads(line)
 
 
+class StaleIndexError(ValueError):
+    """An existing index cannot be resumed from different source artifacts."""
+
+
+def _source_fingerprint(data: Path) -> str:
+    """Hash actual inputs, not a manifest that may describe an earlier build."""
+    sources = ("derived/corpus/documents.jsonl", "derived/corpus/asis.jsonl",
+               "derived/corpus/versions.jsonl", "derived/versions.jsonl", "temporal.sqlite")
+    inputs = {}
+    for name in sources:
+        digest = hashlib.sha256()
+        with (data / name).open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1 << 20), b""):
+                digest.update(chunk)
+        inputs[name] = digest.hexdigest()
+    return json.dumps({"schema_version": INDEX_SCHEMA_VERSION, "inputs": inputs}, sort_keys=True)
+
+
+def _check_resume(out: Path, fingerprint: str) -> None:
+    if not out.exists() or not out.stat().st_size:
+        return
+    with closing(sqlite3.connect(f"file:{out}?mode=ro", uri=True)) as db:
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if not tables:
+            return
+        row = db.execute("SELECT value FROM meta WHERE key='build_inputs'").fetchone() if "meta" in tables else None
+        if row is None or row[0] != fingerprint:
+            raise StaleIndexError(
+                f"{out}: source hashes or index schema changed (or this is an unbound legacy index); "
+                "build a new index with `python scripts/eval/index_corpus.py --out <new-path>`")
+
+
 def build(data: Path, out: Path, *, log=lambda _m: None) -> dict[str, int]:
     """Build the index. Each stage is recorded, so an interrupted run resumes."""
     corpus = data / "derived/corpus"
+    fingerprint = _source_fingerprint(data)
+    _check_resume(out, fingerprint)
     out.parent.mkdir(parents=True, exist_ok=True)
     db = _connect(out)
+    try:
+        return _build_stages(db, data, corpus, fingerprint, log=log)
+    finally:
+        db.close()
+
+
+def _build_stages(db, data: Path, corpus: Path, fingerprint: str, *, log) -> dict[str, int]:
     db.executescript(SCHEMA)
+    db.execute("INSERT OR REPLACE INTO meta VALUES ('build_inputs', ?)", (fingerprint,))
+    db.commit()
 
     if not _done(db, "documents"):
         log("documents...")
@@ -175,16 +222,17 @@ def build(data: Path, out: Path, *, log=lambda _m: None) -> dict[str, int]:
             target = u.get("target_provision_id")
             batch.append((u["unit_id"], "asis", u["kind"],
                           u.get("provision_id") or (target if target not in (None, "None") else None),
-                          u["document_id"], u.get("level"), None, None, None, u.get("text") or ""))
+                          u["document_id"], u.get("level"), None, None, None,
+                          u.get("effective_on") if u["kind"] == "instruction" else None, u.get("text") or ""))
             if len(batch) >= BATCH:
                 db.executemany("INSERT OR REPLACE INTO units (unit_id,layer,kind,provision_id,"
-                               "document_id,level,ordinal,local_from,local_to,text) "
-                               "VALUES (?,?,?,?,?,?,?,?,?,?)", batch)
+                               "document_id,level,ordinal,local_from,local_to,instruction_from,text) "
+                               "VALUES (?,?,?,?,?,?,?,?,?,?,?)", batch)
                 batch.clear()
         if batch:
             db.executemany("INSERT OR REPLACE INTO units (unit_id,layer,kind,provision_id,"
-                           "document_id,level,ordinal,local_from,local_to,text) "
-                           "VALUES (?,?,?,?,?,?,?,?,?,?)", batch)
+                           "document_id,level,ordinal,local_from,local_to,instruction_from,text) "
+                           "VALUES (?,?,?,?,?,?,?,?,?,?,?)", batch)
         _finish(db, "asis")
 
     if not _done(db, "versions"):
@@ -253,7 +301,6 @@ def build(data: Path, out: Path, *, log=lambda _m: None) -> dict[str, int]:
     counts = _counts(db)
     db.execute("INSERT OR REPLACE INTO meta VALUES ('counts', ?)", (json.dumps(counts),))
     db.commit()
-    db.close()
     return counts
 
 
@@ -264,6 +311,8 @@ def _counts(db: sqlite3.Connection) -> dict[str, int]:
         "units_asis": one("SELECT COUNT(*) FROM units WHERE layer='asis'"),
         "units_version": one("SELECT COUNT(*) FROM units WHERE layer='version'"),
         "instructions": one("SELECT COUNT(*) FROM units WHERE kind='instruction'"),
+        "instructions_without_effective_date": one(
+            "SELECT COUNT(*) FROM units WHERE kind='instruction' AND instruction_from IS NULL"),
         "propagated_windows": one("SELECT COUNT(*) FROM prop_iv"),
         "versions_with_local_window": one(
             "SELECT COUNT(*) FROM units WHERE layer='version' AND local_from IS NOT NULL"),
@@ -328,6 +377,11 @@ class Corpus:
                 f"`python scripts/eval/index_corpus.py`")
         self.db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True)
         self.db.row_factory = sqlite3.Row
+        if "instruction_from" not in {r[1] for r in self.db.execute("PRAGMA table_info(units)")}:
+            self.db.close()
+            raise StaleIndexError(
+                f"{self.path}: legacy index has no instruction effect dates; "
+                "rebuild the corpus and run `python scripts/eval/index_corpus.py --out <new-path>`")
 
     # `context` is joined, not stored per unit: one header serves every unit under it.
     _SELECT = ("SELECT u.unit_id, u.layer, u.kind, u.provision_id, u.document_id, u.level,"

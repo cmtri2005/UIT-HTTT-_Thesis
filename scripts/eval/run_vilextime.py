@@ -65,9 +65,13 @@ def queries(release: Path, split: str | None, limit: int | None,
             as_of_strategy: str | None = None) -> list[Query]:
     rows = [json.loads(line) for line in release.open(encoding="utf-8")]
     chosen = "test" if split is None and any(r.get("split") for r in rows) else split
+    # Published releases use English strategy names; historical internal runs
+    # retain Vietnamese names. Accept either spelling without changing IDs.
+    aliases = {"giua_khoang": "mid_interval", "ranh_gioi": "boundary"}
+    strategy = aliases.get(as_of_strategy, as_of_strategy)
     kept = [r for r in rows
             if r.get("split") != "excluded" and (chosen is None or r.get("split") == chosen)
-            and (as_of_strategy is None or r.get("as_of_strategy") == as_of_strategy)]
+            and (strategy is None or aliases.get(r.get("as_of_strategy"), r.get("as_of_strategy")) == strategy)]
     out = [Query(r["id"], r["question"], r["as_of"]) for r in kept]
     return out[:limit] if limit else out
 
@@ -106,6 +110,7 @@ def provenance(args, spec: systems.SystemSpec, corpus: Corpus | None) -> dict:
         "index_counts": corpus.counts() if corpus else None,
         "prompt_sha256": sha((generate.SYSTEM + generate.SYSTEM_NO_EVIDENCE + generate.USER
                                + generate.REPEAL_NOTES).encode()),
+        "generation_policy": generate.GENERATION_POLICY,
         "python": sys.version.split()[0],
     }
 
@@ -125,6 +130,10 @@ def cache_scope(corpus: Corpus | None, dense) -> str:
     """The corpus build and the vectors a ranking came from, for the hits cache key."""
     manifest = corpus.path.parent / "manifest.json" if corpus else None
     scope = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest and manifest.exists() else ""
+    if corpus:
+        bound = corpus.db.execute("SELECT value FROM meta WHERE key='build_inputs'").fetchone()
+        if bound:
+            scope += "|index:" + hashlib.sha256(bound[0].encode()).hexdigest()
     if dense is not None:
         meta = dict(dense.db.execute("SELECT key, value FROM meta"))
         texts = dense.db.execute("SELECT COUNT(*) FROM text").fetchone()[0]
@@ -140,7 +149,7 @@ def main() -> None:
     ap.add_argument("--release", type=Path, default=RELEASE)
     ap.add_argument("--index", type=Path, default=INDEX)
     ap.add_argument("--split", help="default: test once the release is split")
-    ap.add_argument("--as-of-strategy", choices=("giua_khoang", "ranh_gioi", "truoc_hieu_luc"),
+    ap.add_argument("--as-of-strategy", choices=("giua_khoang", "ranh_gioi", "truoc_hieu_luc", "mid_interval", "boundary"),
                     help="run only rows with this as_of_strategy; default: all strategies")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--k", type=int, help="override the system's retrieval depth")
@@ -223,7 +232,7 @@ def main() -> None:
                         ask = lambda evidence: generate.answer(  # noqa: E731
                             q.question, q.as_of, evidence, with_context=spec.context,
                             provider=args.provider, model=args.model, cache=cache,
-                            repeal_notes=notes)
+                            repeal_notes=notes, allow_model_knowledge=spec.name == "b1")
                         got = ask(units)
                         if corpus and spec.verify != "off":
                             got, verdict = verify.verify(
@@ -243,7 +252,9 @@ def main() -> None:
                         "retrieved": [h.unit_id for h in hits]}
                 if not args.retrieval_only:
                     line["format_ok"] = generate.format_ok(got.raw, got.citations,
-                                                           has_evidence=bool(hits))
+                                                           has_evidence=bool(hits), errors=got.citation_errors)
+                    line["citation_errors"] = list(got.citation_errors)
+                    line["abstention_reason"] = got.abstention_reason
                     line["prompt_tokens"] = got.prompt_tokens
                     line["completion_tokens"] = got.completion_tokens
                 if verdict is not None:

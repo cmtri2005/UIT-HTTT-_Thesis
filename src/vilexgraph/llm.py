@@ -113,6 +113,7 @@ class Completion:
     finish_reason: str | None = None
     served_model: str | None = None     # what the provider says answered; an alias can move
     system_fingerprint: str | None = None
+    cached_tokens: int | None = None    # prompt tokens billed at the cached rate (OpenAI prompt caching)
 
 
 def configured() -> list[str]:
@@ -181,7 +182,8 @@ def read_completion(body: dict, provider: str, model: str, temperature: float) -
     usage = body.get("usage") or {}
     return Completion((choices[0]["message"].get("content") or "").strip(), provider, model, temperature,
                       usage.get("prompt_tokens"), usage.get("completion_tokens"), choices[0].get("finish_reason"),
-                      body.get("model"), body.get("system_fingerprint"))
+                      body.get("model"), body.get("system_fingerprint"),
+                      (usage.get("prompt_tokens_details") or {}).get("cached_tokens"))
 
 
 def complete(system: str, user: str, *, provider: str | None = None, model: str | None = None,

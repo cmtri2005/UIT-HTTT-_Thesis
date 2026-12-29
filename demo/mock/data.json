@@ -1,0 +1,1673 @@
+{
+ "examples": [
+  {
+   "lineage_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+   "title": "Khung giờ khai thác cát, sỏi",
+   "group": "Khoản được sửa đổi",
+   "dates": [
+    "2025-02-28",
+    "2025-03-01"
+   ],
+   "question": "Theo quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông, khung giờ mà giấy phép cho phép tiến hành khai thác được ấn định thế nào?"
+  },
+  {
+   "lineage_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+   "title": "Cưỡng chế thi hành án dân sự",
+   "group": "Khoản được sửa đổi",
+   "dates": [
+    "2020-04-30",
+    "2020-05-01"
+   ],
+   "question": "Khi Chấp hành viên áp dụng biện pháp bảo đảm hoặc cưỡng chế thi hành án dân sự, mức độ áp dụng phải tương xứng với những khoản nào và được vượt quá trong những trường hợp nào?"
+  },
+  {
+   "lineage_id": "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+   "title": "Bảng nội quy môn Karate",
+   "group": "Quy định bị bãi bỏ",
+   "dates": [
+    "2025-12-25",
+    "2025-12-26"
+   ],
+   "question": "Khi chuẩn bị cơ sở vật chất cho môn Karate, đơn vị tổ chức phải đưa những thông tin gì vào bảng nội quy?"
+  },
+  {
+   "lineage_id": "provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+   "title": "Điều kiện nhận ủy thác của ngân hàng",
+   "group": "Điều cấp trên bị bãi bỏ",
+   "dates": [
+    "2016-06-30",
+    "2016-07-01"
+   ],
+   "question": "Trường hợp một ngân hàng muốn nhận ủy thác, điều kiện về nguồn lực phục vụ công việc được đặt ra như thế nào?"
+  }
+ ],
+ "saved": {
+  "provision:3b990912-df39-11f0-a392-ad99396558e6|2025-02-28|vilexgraph": {
+   "question": "Theo quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông, khung giờ mà giấy phép cho phép tiến hành khai thác được ấn định thế nào?",
+   "as_of": "2025-02-28",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Thời gian được phép hoạt động khai thác trong ngày, từ 7 giờ sáng đến 5 giờ chiều, không được khai thác ban đêm; quy định về thời gian khai thác trong năm.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 1,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "version:3b990912-df39-11f0-a392-ad99396558e6:1",
+     "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "1. Thời gian được phép hoạt động khai thác trong ngày, từ 7 giờ sáng đến 5 giờ chiều, không được khai thác ban đêm; quy định về thời gian khai thác trong năm.",
+     "cited": true,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 1 Điều 9",
+     "intervals": [
+      [
+       "2020-04-10",
+       "2025-03-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:3b99091c-df39-11f0-bfea-6d4f2846dd03:1",
+     "provision_id": "provision:3b99091c-df39-11f0-bfea-6d4f2846dd03",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Trách nhiệm của tổ chức, cá nhân được phép khai thác:",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 2 Điều 9",
+     "intervals": [
+      [
+       "2020-04-10",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:3b990944-df39-11f0-9cba-374843b8ea81:1",
+     "provision_id": "provision:3b990944-df39-11f0-9cba-374843b8ea81",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "d) Yêu cầu việc lắp đặt bảng thông báo tại bờ sông thuộc phạm vi khu vực khai thác để công khai thông tin Giấy phép khai thác, dự án khai thác cát, sỏi lòng sông với các nội dung: tọa độ, diện tích và sơ đồ phạm vi khu vực khai thác; thời gian khai thác; tên, phương tiện, thiết bị sử dụng để khai thác cát, sỏi;",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Điểm d khoản 2 Điều 9",
+     "intervals": [
+      [
+       "2020-04-10",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "version:3b990908-df39-11f0-af5b-87c25535faf0:1",
+     "provision_id": "provision:3b990908-df39-11f0-af5b-87c25535faf0",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "Ngoài nội dung quy định tại khoản 1 Điều 54 Luật Khoáng sản, Giấy phép khai thác cát, sỏi lòng sông còn quy định các nội dung sau đây:",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Điều 9",
+     "intervals": [
+      [
+       "2020-04-10",
+       null
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "từ 7 giờ sáng đến 5 giờ chiều"
+   }
+  },
+  "provision:3b990912-df39-11f0-a392-ad99396558e6|2025-02-28|hybrid": {
+   "question": "Theo quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông, khung giờ mà giấy phép cho phép tiến hành khai thác được ấn định thế nào?",
+   "as_of": "2025-02-28",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 2,
+     "unit_id": "asis:event:176976:bbfbdb6818311fd4b047bcec",
+     "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "kind": "instruction",
+     "ordinal": null,
+     "text": "Sửa đổi, bổ sung khoản 1 như sau\n1. Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+     "cited": true,
+     "law_id": "10/2025/NĐ-CP",
+     "title": "Nghị định số 10/2025/NĐ-CP Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực khoáng sản",
+     "location": "Lệnh sửa đổi, bãi bỏ",
+     "intervals": [
+      [
+       "2025-03-01",
+       null
+      ]
+     ],
+     "in_force": false
+    },
+    {
+     "label": 1,
+     "unit_id": "asis:provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Thời gian được phép hoạt động khai thác trong ngày, từ 7 giờ sáng đến 5 giờ chiều, không được khai thác ban đêm; quy định về thời gian khai thác trong năm.",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 1 Điều 9",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:provision:3b99091c-df39-11f0-bfea-6d4f2846dd03",
+     "provision_id": "provision:3b99091c-df39-11f0-bfea-6d4f2846dd03",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "2. Trách nhiệm của tổ chức, cá nhân được phép khai thác:",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 2 Điều 9",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:3b990944-df39-11f0-9cba-374843b8ea81",
+     "provision_id": "provision:3b990944-df39-11f0-9cba-374843b8ea81",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "d) Yêu cầu việc lắp đặt bảng thông báo tại bờ sông thuộc phạm vi khu vực khai thác để công khai thông tin Giấy phép khai thác, dự án khai thác cát, sỏi lòng sông với các nội dung: tọa độ, diện tích và sơ đồ phạm vi khu vực khai thác; thời gian khai thác; tên, phương tiện, thiết bị sử dụng để khai thác cát, sỏi;",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Điểm d khoản 2 Điều 9",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "từ 7 giờ sáng đến 5 giờ chiều"
+   }
+  },
+  "provision:3b990912-df39-11f0-a392-ad99396558e6|2025-03-01|vilexgraph": {
+   "question": "Theo quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông, khung giờ mà giấy phép cho phép tiến hành khai thác được ấn định thế nào?",
+   "as_of": "2025-03-01",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 2,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "version:3b990912-df39-11f0-a392-ad99396558e6:2",
+     "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "kind": "version",
+     "ordinal": 2,
+     "text": "1. Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+     "cited": true,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 1 Điều 9",
+     "intervals": [
+      [
+       "2025-03-01",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 21,
+     "unit_id": "asis:event:176976:bbfbdb6818311fd4b047bcec",
+     "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "kind": "instruction",
+     "ordinal": null,
+     "text": "Sửa đổi, bổ sung khoản 1 như sau\n1. Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+     "cited": true,
+     "law_id": "10/2025/NĐ-CP",
+     "title": "Nghị định số 10/2025/NĐ-CP Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực khoáng sản",
+     "location": "Lệnh sửa đổi, bãi bỏ",
+     "intervals": [
+      [
+       "2025-03-01",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:3b99091c-df39-11f0-bfea-6d4f2846dd03:1",
+     "provision_id": "provision:3b99091c-df39-11f0-bfea-6d4f2846dd03",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Trách nhiệm của tổ chức, cá nhân được phép khai thác:",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 2 Điều 9",
+     "intervals": [
+      [
+       "2020-04-10",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:3b990944-df39-11f0-9cba-374843b8ea81:1",
+     "provision_id": "provision:3b990944-df39-11f0-9cba-374843b8ea81",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "d) Yêu cầu việc lắp đặt bảng thông báo tại bờ sông thuộc phạm vi khu vực khai thác để công khai thông tin Giấy phép khai thác, dự án khai thác cát, sỏi lòng sông với các nội dung: tọa độ, diện tích và sơ đồ phạm vi khu vực khai thác; thời gian khai thác; tên, phương tiện, thiết bị sử dụng để khai thác cát, sỏi;",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Điểm d khoản 2 Điều 9",
+     "intervals": [
+      [
+       "2020-04-10",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "version:3b990908-df39-11f0-af5b-87c25535faf0:1",
+     "provision_id": "provision:3b990908-df39-11f0-af5b-87c25535faf0",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "Ngoài nội dung quy định tại khoản 1 Điều 54 Luật Khoáng sản, Giấy phép khai thác cát, sỏi lòng sông còn quy định các nội dung sau đây:",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Điều 9",
+     "intervals": [
+      [
+       "2020-04-10",
+       null
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "từ 5 giờ đến 19 giờ"
+   }
+  },
+  "provision:3b990912-df39-11f0-a392-ad99396558e6|2025-03-01|hybrid": {
+   "question": "Theo quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông, khung giờ mà giấy phép cho phép tiến hành khai thác được ấn định thế nào?",
+   "as_of": "2025-03-01",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 2,
+     "unit_id": "asis:event:176976:bbfbdb6818311fd4b047bcec",
+     "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "kind": "instruction",
+     "ordinal": null,
+     "text": "Sửa đổi, bổ sung khoản 1 như sau\n1. Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+     "cited": true,
+     "law_id": "10/2025/NĐ-CP",
+     "title": "Nghị định số 10/2025/NĐ-CP Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực khoáng sản",
+     "location": "Lệnh sửa đổi, bãi bỏ",
+     "intervals": [
+      [
+       "2025-03-01",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 1,
+     "unit_id": "asis:provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Thời gian được phép hoạt động khai thác trong ngày, từ 7 giờ sáng đến 5 giờ chiều, không được khai thác ban đêm; quy định về thời gian khai thác trong năm.",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 1 Điều 9",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:provision:3b99091c-df39-11f0-bfea-6d4f2846dd03",
+     "provision_id": "provision:3b99091c-df39-11f0-bfea-6d4f2846dd03",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "2. Trách nhiệm của tổ chức, cá nhân được phép khai thác:",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Khoản 2 Điều 9",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:3b990944-df39-11f0-9cba-374843b8ea81",
+     "provision_id": "provision:3b990944-df39-11f0-9cba-374843b8ea81",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "d) Yêu cầu việc lắp đặt bảng thông báo tại bờ sông thuộc phạm vi khu vực khai thác để công khai thông tin Giấy phép khai thác, dự án khai thác cát, sỏi lòng sông với các nội dung: tọa độ, diện tích và sơ đồ phạm vi khu vực khai thác; thời gian khai thác; tên, phương tiện, thiết bị sử dụng để khai thác cát, sỏi;",
+     "cited": false,
+     "law_id": "23/2020/NĐ-CP",
+     "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+     "location": "Điểm d khoản 2 Điều 9",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "từ 5 giờ đến 19 giờ"
+   }
+  },
+  "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4|2020-04-30|vilexgraph": {
+   "question": "Khi Chấp hành viên áp dụng biện pháp bảo đảm hoặc cưỡng chế thi hành án dân sự, mức độ áp dụng phải tương xứng với những khoản nào và được vượt quá trong những trường hợp nào?",
+   "as_of": "2020-04-30",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "\"Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.\"",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 1,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "version:2353d00c-e160-11f0-a9c8-ff234593e2d4:1",
+     "provision_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật Thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+     "cited": true,
+     "law_id": "62/2015/NĐ-CP",
+     "title": "Nghị định số 62/2015/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+     "location": "Khoản 1 Điều 13",
+     "intervals": [
+      [
+       "2015-09-01",
+       "2020-05-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:382010c0-33ec-11f1-bd4d-5d814bb157d7:1",
+     "provision_id": "provision:382010c0-33ec-11f1-bd4d-5d814bb157d7",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "1. Chấp hành viên có quyền tự mình hoặc theo yêu cầu bằng văn bản của đương sự áp dụng ngay biện pháp bảo đảm thi hành án nhằm ngăn chặn việc tẩu tán, huỷ hoại tài sản, trốn tránh việc thi hành án. Khi áp dụng biện pháp bảo đảm thi hành án, Chấp hành viên không phải thông báo trước cho đương sự.",
+     "cited": false,
+     "law_id": "26/2008/QH12",
+     "title": "Luật Thi hành án dân sự số 26/2008/QH12",
+     "location": "Khoản 1 Điều 66",
+     "intervals": [
+      [
+       "2009-07-01",
+       "2026-07-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:38348320-33ec-11f1-9f6a-6d87706cd761:1",
+     "provision_id": "provision:38348320-33ec-11f1-9f6a-6d87706cd761",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "a) Đối với tài sản chung có thể chia được thì Chấp hành viên áp dụng biện pháp cưỡng chế phần tài sản tương ứng với phần sở hữu của người phải thi hành án;",
+     "cited": false,
+     "law_id": "26/2008/QH12",
+     "title": "Luật Thi hành án dân sự số 26/2008/QH12",
+     "location": "Điểm a khoản 2 Điều 74",
+     "intervals": [
+      [
+       "2009-07-01",
+       "2026-07-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "version:382037d0-33ec-11f1-98a3-5ff4681a7bb7:1",
+     "provision_id": "provision:382037d0-33ec-11f1-98a3-5ff4681a7bb7",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Người yêu cầu Chấp hành viên áp dụng biện pháp bảo đảm phải chịu trách nhiệm trước pháp luật về yêu cầu của mình. Trường hợp yêu cầu áp dụng biện pháp bảo đảm không đúng mà gây thiệt hại cho người bị áp dụng biện pháp bảo đảm hoặc cho người thứ ba thì phải bồi thường.",
+     "cited": false,
+     "law_id": "26/2008/QH12",
+     "title": "Luật Thi hành án dân sự số 26/2008/QH12",
+     "location": "Khoản 2 Điều 66",
+     "intervals": [
+      [
+       "2009-07-01",
+       "2026-07-01"
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án"
+   }
+  },
+  "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4|2020-04-30|hybrid": {
+   "question": "Khi Chấp hành viên áp dụng biện pháp bảo đảm hoặc cưỡng chế thi hành án dân sự, mức độ áp dụng phải tương xứng với những khoản nào và được vượt quá trong những trường hợp nào?",
+   "as_of": "2020-04-30",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "asis:provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "provision_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật Thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+     "cited": true,
+     "law_id": "62/2015/NĐ-CP",
+     "title": "Nghị định số 62/2015/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+     "location": "Khoản 1 Điều 13",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 2,
+     "unit_id": "asis:provision:dc5ce212-eb9e-11f0-8a1d-1b6a98f7ec39#k1",
+     "provision_id": "provision:dc5ce212-eb9e-11f0-8a1d-1b6a98f7ec39#k1",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; đề nghị của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+     "cited": false,
+     "law_id": "58/2009/NĐ-CP",
+     "title": "Nghị định số 58/2009/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự về thủ tục thi hành án dân sự",
+     "location": "Khoản 1 Điều 8",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:event:141444:a3c72072ceb3e15e129401e5",
+     "provision_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "kind": "instruction",
+     "ordinal": null,
+     "text": "Khoản 1 Điều 13 được sửa đổi, bổ sung như sau\n1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng các biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên được áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này. Trường hợp đương sự, người đang quản lý, sử dụng, bảo quản tài sản không thực hiện theo yêu cầu của Chấp hành viên thì tùy từng trường hợp cụ thể mà Chấp hành viên tổ chức cưỡng chế mở khóa, mở gói; buộc ra khỏi nhà, công trình xây dựng, tài sản gắn liền với đất hoặc các biện pháp cần thiết khác để kiểm tra hiện trạng, thẩm định giá, bán đấu giá tài sản hoặc giao tài sản cho cá nhân, tổ chức khác bảo quản theo quy định của pháp luật. Trường hợp sau khi áp dụng biện pháp cưỡng chế mà không thực hiện được việc giao bảo quản đối với tài sản theo quy định tại Điều 58 Luật thi hành án dân sự thì Thủ trưởng cơ quan thi hành án dân sự có văn bản đề nghị Ủy ban nhân dân cấp xã phối hợp, hỗ trợ bảo quản trong thời gian chưa xử lý được tài sản.",
+     "cited": false,
+     "law_id": "33/2020/NĐ-CP",
+     "title": "Nghị định số 33/2020/NĐ-CP Sửa đổi, bổ sung một số điều của Nghị định số 62/2015/NĐ-CP ngày 18 tháng 7 năm 2015 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+     "location": "Lệnh sửa đổi, bãi bỏ",
+     "intervals": [
+      [
+       "2020-05-01",
+       null
+      ]
+     ],
+     "in_force": false
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:e814ac20-31d5-11f1-bd39-9956aa711583",
+     "provision_id": "provision:e814ac20-31d5-11f1-bd39-9956aa711583",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "4. Sau khi ra quyết định áp dụng biện pháp bảo đảm, trong thời hạn 10 ngày kể từ ngày có đủ căn cứ áp dụng biện pháp cưỡng chế thì Chấp hành viên áp dụng biện pháp cưỡng chế theo quy định của Luật này.",
+     "cited": false,
+     "law_id": "106/2025/QH15",
+     "title": "Luật Thi hành án dân sự số 106/2025/QH15",
+     "location": "Điểm 4 khoản 2 Điều 66",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án"
+   }
+  },
+  "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4|2020-05-01|vilexgraph": {
+   "question": "Khi Chấp hành viên áp dụng biện pháp bảo đảm hoặc cưỡng chế thi hành án dân sự, mức độ áp dụng phải tương xứng với những khoản nào và được vượt quá trong những trường hợp nào?",
+   "as_of": "2020-05-01",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "\"Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này.\"",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 1,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "version:2353d00c-e160-11f0-a9c8-ff234593e2d4:2",
+     "provision_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "kind": "version",
+     "ordinal": 2,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng các biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên được áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này. Trường hợp đương sự, người đang quản lý, sử dụng, bảo quản tài sản không thực hiện theo yêu cầu của Chấp hành viên thì tùy từng trường hợp cụ thể mà Chấp hành viên tổ chức cưỡng chế mở khóa, mở gói; buộc ra khỏi nhà, công trình xây dựng, tài sản gắn liền với đất hoặc các biện pháp cần thiết khác để kiểm tra hiện trạng, thẩm định giá, bán đấu giá tài sản hoặc giao tài sản cho cá nhân, tổ chức khác bảo quản theo quy định của pháp luật. Trường hợp sau khi áp dụng biện pháp cưỡng chế mà không thực hiện được việc giao bảo quản đối với tài sản theo quy định tại Điều 58 Luật thi hành án dân sự thì Thủ trưởng cơ quan thi hành án dân sự có văn bản đề nghị Ủy ban nhân dân cấp xã phối hợp, hỗ trợ bảo quản trong thời gian chưa xử lý được tài sản.",
+     "cited": true,
+     "law_id": "62/2015/NĐ-CP",
+     "title": "Nghị định số 62/2015/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+     "location": "Khoản 1 Điều 13",
+     "intervals": [
+      [
+       "2020-05-01",
+       "2026-07-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:34cb6d3e-eb85-11f0-af8d-8f568bbee849:1",
+     "provision_id": "provision:34cb6d3e-eb85-11f0-af8d-8f568bbee849",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "8. Khoản 1 Điều 13 được sửa đổi, bổ sung như sau: \"1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng các biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên được áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này. Trường hợp đương sự, người đang quản lý, sử dụng, bảo quản tài sản không thực hiện theo yêu cầu của Chấp hành viên thì tùy từng trường hợp cụ thể mà Chấp hành viên tổ chức cưỡng chế mở khóa, mở gói; buộc ra khỏi nhà, công trình xây dựng, tài sản gắn liền với đất hoặc các biện pháp cần thiết khác để kiểm tra hiện trạng, thẩm định giá, bán đấu giá tài sản hoặc giao tài sản cho cá nhân, tổ chức khác bảo quản theo quy định của pháp luật. Trường hợp sau khi áp dụng biện pháp cưỡng chế mà không thực hiện được việc giao bảo quản đối với tài sản theo quy định tại Điều 58 Luật thi hành án dân sự thì Thủ trưởng cơ quan thi hành án dân sự có văn bản đề nghị Ủy ban nhân dân cấp xã phối hợp, hỗ trợ bảo quản trong thời gian chưa xử lý được tài sản.\"",
+     "cited": false,
+     "law_id": "33/2020/NĐ-CP",
+     "title": "Nghị định số 33/2020/NĐ-CP Sửa đổi, bổ sung một số điều của Nghị định số 62/2015/NĐ-CP ngày 18 tháng 7 năm 2015 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+     "location": "Khoản 8 Điều 1",
+     "intervals": [
+      [
+       "2020-05-01",
+       "2026-07-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:382010c0-33ec-11f1-bd4d-5d814bb157d7:1",
+     "provision_id": "provision:382010c0-33ec-11f1-bd4d-5d814bb157d7",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "1. Chấp hành viên có quyền tự mình hoặc theo yêu cầu bằng văn bản của đương sự áp dụng ngay biện pháp bảo đảm thi hành án nhằm ngăn chặn việc tẩu tán, huỷ hoại tài sản, trốn tránh việc thi hành án. Khi áp dụng biện pháp bảo đảm thi hành án, Chấp hành viên không phải thông báo trước cho đương sự.",
+     "cited": false,
+     "law_id": "26/2008/QH12",
+     "title": "Luật Thi hành án dân sự số 26/2008/QH12",
+     "location": "Khoản 1 Điều 66",
+     "intervals": [
+      [
+       "2009-07-01",
+       "2026-07-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "version:38348320-33ec-11f1-9f6a-6d87706cd761:1",
+     "provision_id": "provision:38348320-33ec-11f1-9f6a-6d87706cd761",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "a) Đối với tài sản chung có thể chia được thì Chấp hành viên áp dụng biện pháp cưỡng chế phần tài sản tương ứng với phần sở hữu của người phải thi hành án;",
+     "cited": false,
+     "law_id": "26/2008/QH12",
+     "title": "Luật Thi hành án dân sự số 26/2008/QH12",
+     "location": "Điểm a khoản 2 Điều 74",
+     "intervals": [
+      [
+       "2009-07-01",
+       "2026-07-01"
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này"
+   }
+  },
+  "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4|2020-05-01|hybrid": {
+   "question": "Khi Chấp hành viên áp dụng biện pháp bảo đảm hoặc cưỡng chế thi hành án dân sự, mức độ áp dụng phải tương xứng với những khoản nào và được vượt quá trong những trường hợp nào?",
+   "as_of": "2020-05-01",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Chấp hành viên áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật Thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "asis:provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "provision_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật Thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+     "cited": true,
+     "law_id": "62/2015/NĐ-CP",
+     "title": "Nghị định số 62/2015/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+     "location": "Khoản 1 Điều 13",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 2,
+     "unit_id": "asis:provision:dc5ce212-eb9e-11f0-8a1d-1b6a98f7ec39#k1",
+     "provision_id": "provision:dc5ce212-eb9e-11f0-8a1d-1b6a98f7ec39#k1",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; đề nghị của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+     "cited": false,
+     "law_id": "58/2009/NĐ-CP",
+     "title": "Nghị định số 58/2009/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự về thủ tục thi hành án dân sự",
+     "location": "Khoản 1 Điều 8",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:event:141444:a3c72072ceb3e15e129401e5",
+     "provision_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+     "kind": "instruction",
+     "ordinal": null,
+     "text": "Khoản 1 Điều 13 được sửa đổi, bổ sung như sau\n1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng các biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên được áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này. Trường hợp đương sự, người đang quản lý, sử dụng, bảo quản tài sản không thực hiện theo yêu cầu của Chấp hành viên thì tùy từng trường hợp cụ thể mà Chấp hành viên tổ chức cưỡng chế mở khóa, mở gói; buộc ra khỏi nhà, công trình xây dựng, tài sản gắn liền với đất hoặc các biện pháp cần thiết khác để kiểm tra hiện trạng, thẩm định giá, bán đấu giá tài sản hoặc giao tài sản cho cá nhân, tổ chức khác bảo quản theo quy định của pháp luật. Trường hợp sau khi áp dụng biện pháp cưỡng chế mà không thực hiện được việc giao bảo quản đối với tài sản theo quy định tại Điều 58 Luật thi hành án dân sự thì Thủ trưởng cơ quan thi hành án dân sự có văn bản đề nghị Ủy ban nhân dân cấp xã phối hợp, hỗ trợ bảo quản trong thời gian chưa xử lý được tài sản.",
+     "cited": false,
+     "law_id": "33/2020/NĐ-CP",
+     "title": "Nghị định số 33/2020/NĐ-CP Sửa đổi, bổ sung một số điều của Nghị định số 62/2015/NĐ-CP ngày 18 tháng 7 năm 2015 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+     "location": "Lệnh sửa đổi, bãi bỏ",
+     "intervals": [
+      [
+       "2020-05-01",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:e814ac20-31d5-11f1-bd39-9956aa711583",
+     "provision_id": "provision:e814ac20-31d5-11f1-bd39-9956aa711583",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "4. Sau khi ra quyết định áp dụng biện pháp bảo đảm, trong thời hạn 10 ngày kể từ ngày có đủ căn cứ áp dụng biện pháp cưỡng chế thì Chấp hành viên áp dụng biện pháp cưỡng chế theo quy định của Luật này.",
+     "cited": false,
+     "law_id": "106/2025/QH15",
+     "title": "Luật Thi hành án dân sự số 106/2025/QH15",
+     "location": "Điểm 4 khoản 2 Điều 66",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này"
+   }
+  },
+  "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b|2025-12-25|vilexgraph": {
+   "question": "Khi chuẩn bị cơ sở vật chất cho môn Karate, đơn vị tổ chức phải đưa những thông tin gì vào bảng nội quy?",
+   "as_of": "2025-12-25",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 1,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "version:24019d6a-df3d-11f0-a92e-cd3d70f1b84b:1",
+     "provision_id": "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "c) Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện.",
+     "cited": true,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Điểm c khoản 1 Điều 3",
+     "intervals": [
+      [
+       "2018-03-05",
+       "2025-12-26"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:24019dce-df3d-11f0-8eff-89a551aaa5fc:1",
+     "provision_id": "provision:24019dce-df3d-11f0-8eff-89a551aaa5fc",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "a) Bảo vệ cơ thể, bịt răng, đồng hồ bấm giờ, bảng điểm, cân trọng lượng cơ thể, cồng và cờ trọng tài gồm hai màu xanh và màu đỏ;",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Điểm a khoản 2 Điều 4",
+     "intervals": [
+      [
+       "2018-03-05",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:24019d92-df3d-11f0-bc4b-1746a34da89b:1",
+     "provision_id": "provision:24019d92-df3d-11f0-bc4b-1746a34da89b",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "c) Có sổ theo dõi võ sinh tham gia tập luyện, ghi đầy đủ họ tên, năm sinh, địa chỉ, thời gian theo học và lưu đơn xin học của từng người.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Điểm c khoản 2 Điều 3",
+     "intervals": [
+      [
+       "2018-03-05",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "version:24019d2e-df3d-11f0-b633-91da1c039d0f:1",
+     "provision_id": "provision:24019d2e-df3d-11f0-b633-91da1c039d0f",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Tiêu chuẩn cơ sở vật chất, trang thiết bị tập luyện và thi đấu thể thao thành tích cao môn Karate được thực hiện theo quy định tại Điều 43 Luật thể dục, thể thao.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Khoản 2 Điều 1",
+     "intervals": [
+      [
+       "2018-03-05",
+       null
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện."
+   }
+  },
+  "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b|2025-12-25|hybrid": {
+   "question": "Khi chuẩn bị cơ sở vật chất cho môn Karate, đơn vị tổ chức phải đưa những thông tin gì vào bảng nội quy?",
+   "as_of": "2025-12-25",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "asis:provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+     "provision_id": "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "c) Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện.",
+     "cited": true,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Điểm c khoản 1 Điều 3",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 2,
+     "unit_id": "asis:provision:24019d2e-df3d-11f0-b633-91da1c039d0f",
+     "provision_id": "provision:24019d2e-df3d-11f0-b633-91da1c039d0f",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "2. Tiêu chuẩn cơ sở vật chất, trang thiết bị tập luyện và thi đấu thể thao thành tích cao môn Karate được thực hiện theo quy định tại Điều 43 Luật thể dục, thể thao.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Khoản 2 Điều 1",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:provision:a13be1be-df4c-11f0-9da1-33a5b5fdd32c",
+     "provision_id": "provision:a13be1be-df4c-11f0-9da1-33a5b5fdd32c",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "d) Có bảng nội quy quy định những nội dung chủ yếu sau: Giờ tập luyện, đối tượng tham gia tập luyện, các đối tượng không được tham gia tập luyện, trang phục khi tham gia tập luyện, các biện pháp đảm bảo an toàn khi tập luyện.",
+     "cited": false,
+     "law_id": "14/2018/TT-BVHTTDL",
+     "title": "Thông tư số 14/2018/TT-BVHTTDL quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Võ cổ truyền, Vovinam",
+     "location": "Điểm d khoản 1 Điều 3",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:24019e0a-df3d-11f0-816c-ad62296441ff",
+     "provision_id": "provision:24019e0a-df3d-11f0-816c-ad62296441ff",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Tổng cục Thể dục thể thao, Tổ chức xã hội - nghề nghiệp cấp quốc gia về Karate hoặc Sở Văn hóa, Thể thao và Du lịch, Sở Văn hóa và Thể thao các tỉnh, thành phố trực thuộc Trung ương tổ chức tập huấn chuyên môn cho người hướng dẫn tập luyện môn Karate.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Khoản 1 Điều 6",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện."
+   }
+  },
+  "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b|2025-12-26|vilexgraph": {
+   "question": "Khi chuẩn bị cơ sở vật chất cho môn Karate, đơn vị tổ chức phải đưa những thông tin gì vào bảng nội quy?",
+   "as_of": "2025-12-26",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "expired",
+   "answer": "",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 1,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 21,
+     "unit_id": "asis:event:186002:e88dbb28bab305a4c4d9d771",
+     "provision_id": "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+     "kind": "instruction",
+     "ordinal": null,
+     "text": "Bãi bỏ điểm c khoản 1 và điểm b khoản 2 Điều 3 Thông tư số 02/2018/TT-BVHTTDL ngày 19 tháng 01 năm 2018 của Bộ trưởng Bộ Văn hóa, Thể thao và Du lịch quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate.",
+     "cited": true,
+     "law_id": "21/2025/TT-BVHTTDL",
+     "title": "Thông tư số 21/2025/TT-BVHTTDL sửa đổi, bổ sung một số điều của các Thông tư có quy định thủ tục hành chính liên quan đến hoạt động sản xuất, kinh doanh thuộc phạm vi quản lý của Bộ Văn hóa, Thể thao và Du lịch",
+     "location": "Lệnh sửa đổi, bãi bỏ",
+     "intervals": [
+      [
+       "2025-12-26",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 1,
+     "unit_id": "version:24019dce-df3d-11f0-8eff-89a551aaa5fc:1",
+     "provision_id": "provision:24019dce-df3d-11f0-8eff-89a551aaa5fc",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "a) Bảo vệ cơ thể, bịt răng, đồng hồ bấm giờ, bảng điểm, cân trọng lượng cơ thể, cồng và cờ trọng tài gồm hai màu xanh và màu đỏ;",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Điểm a khoản 2 Điều 4",
+     "intervals": [
+      [
+       "2018-03-05",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:24019d24-df3d-11f0-aa35-c19ff47a5b57:1",
+     "provision_id": "provision:24019d24-df3d-11f0-aa35-c19ff47a5b57",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "1. Thông tư này quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đáp ứng yêu cầu hoạt động tập luyện và thi đấu môn Karate.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Khoản 1 Điều 1",
+     "intervals": [
+      [
+       "2018-03-05",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:24019d92-df3d-11f0-bc4b-1746a34da89b:1",
+     "provision_id": "provision:24019d92-df3d-11f0-bc4b-1746a34da89b",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "c) Có sổ theo dõi võ sinh tham gia tập luyện, ghi đầy đủ họ tên, năm sinh, địa chỉ, thời gian theo học và lưu đơn xin học của từng người.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Điểm c khoản 2 Điều 3",
+     "intervals": [
+      [
+       "2018-03-05",
+       null
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": false,
+    "answer": null
+   }
+  },
+  "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b|2025-12-26|hybrid": {
+   "question": "Khi chuẩn bị cơ sở vật chất cho môn Karate, đơn vị tổ chức phải đưa những thông tin gì vào bảng nội quy?",
+   "as_of": "2025-12-26",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "asis:provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+     "provision_id": "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "c) Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện.",
+     "cited": true,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Điểm c khoản 1 Điều 3",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 2,
+     "unit_id": "asis:provision:24019d2e-df3d-11f0-b633-91da1c039d0f",
+     "provision_id": "provision:24019d2e-df3d-11f0-b633-91da1c039d0f",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "2. Tiêu chuẩn cơ sở vật chất, trang thiết bị tập luyện và thi đấu thể thao thành tích cao môn Karate được thực hiện theo quy định tại Điều 43 Luật thể dục, thể thao.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Khoản 2 Điều 1",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:provision:a13be1be-df4c-11f0-9da1-33a5b5fdd32c",
+     "provision_id": "provision:a13be1be-df4c-11f0-9da1-33a5b5fdd32c",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "d) Có bảng nội quy quy định những nội dung chủ yếu sau: Giờ tập luyện, đối tượng tham gia tập luyện, các đối tượng không được tham gia tập luyện, trang phục khi tham gia tập luyện, các biện pháp đảm bảo an toàn khi tập luyện.",
+     "cited": false,
+     "law_id": "14/2018/TT-BVHTTDL",
+     "title": "Thông tư số 14/2018/TT-BVHTTDL quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Võ cổ truyền, Vovinam",
+     "location": "Điểm d khoản 1 Điều 3",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:24019e0a-df3d-11f0-816c-ad62296441ff",
+     "provision_id": "provision:24019e0a-df3d-11f0-816c-ad62296441ff",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "1. Tổng cục Thể dục thể thao, Tổ chức xã hội - nghề nghiệp cấp quốc gia về Karate hoặc Sở Văn hóa, Thể thao và Du lịch, Sở Văn hóa và Thể thao các tỉnh, thành phố trực thuộc Trung ương tổ chức tập huấn chuyên môn cho người hướng dẫn tập luyện môn Karate.",
+     "cited": false,
+     "law_id": "02/2018/TT-BVHTTDL",
+     "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+     "location": "Khoản 1 Điều 6",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": false,
+    "answer": null
+   }
+  },
+  "provision:834d699a-df54-11f0-9a69-b14ee0870a7b|2016-06-30|vilexgraph": {
+   "question": "Trường hợp một ngân hàng muốn nhận ủy thác, điều kiện về nguồn lực phục vụ công việc được đặt ra như thế nào?",
+   "as_of": "2016-06-30",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 1,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "version:834d699a-df54-11f0-9a69-b14ee0870a7b:1",
+     "provision_id": "provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "4. Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác.",
+     "cited": true,
+     "law_id": "30/2014/TT-NHNN",
+     "title": "Thông tư số 30/2014/TT-NHNN Quy định về ủy thác và nhận ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+     "location": "Khoản 4 Điều 8",
+     "intervals": [
+      [
+       "2015-01-01",
+       "2016-07-01"
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:d5218dac-df57-11f0-858c-972b75c2fdab:1",
+     "provision_id": "provision:d5218dac-df57-11f0-858c-972b75c2fdab",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Tổ chức nhận ủy thác chỉ được chuyển vốn nhận ủy thác đầu tư gián tiếp ra nước ngoài sau khi được Ngân hàng Nhà nước Việt Nam xác nhận đăng ký hạn mức nhận ủy thác.",
+     "cited": false,
+     "law_id": "135/2015/NĐ-CP",
+     "title": "Nghị định số 135/2015/NĐ-CP Quy định về đầu tư gián tiếp ra nước ngoài",
+     "location": "Khoản 2 Điều 12",
+     "intervals": [
+      [
+       "2016-02-15",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:834d68be-df54-11f0-9790-bd86444f8384:1",
+     "provision_id": "provision:834d68be-df54-11f0-9790-bd86444f8384",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "a) Xem xét, đánh giá chức năng, phạm vi hoạt động, năng lực quản trị, điều hành, nhân sự, chuyên môn, công nghệ và cơ sở hạ tầng của bên nhận ủy thác để đảm bảo bên nhận ủy thác có đủ khả năng thực hiện hoạt động ủy thác, nhận ủy thác;",
+     "cited": false,
+     "law_id": "30/2014/TT-NHNN",
+     "title": "Thông tư số 30/2014/TT-NHNN Quy định về ủy thác và nhận ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+     "location": "Điểm a khoản 2 Điều 6",
+     "intervals": [
+      [
+       "2015-01-01",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "version:d5216728-df57-11f0-afe9-2796cc487940:1",
+     "provision_id": "provision:d5216728-df57-11f0-afe9-2796cc487940",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Tổ chức ủy thác (trừ ngân hàng thương mại và công ty tài chính tổng hợp) chỉ được sử dụng ngoại tệ tự có trên tài khoản để thực hiện đầu tư gián tiếp ra nước ngoài thông qua hình thức ủy thác cho tổ chức nhận ủy thác.",
+     "cited": false,
+     "law_id": "135/2015/NĐ-CP",
+     "title": "Nghị định số 135/2015/NĐ-CP Quy định về đầu tư gián tiếp ra nước ngoài",
+     "location": "Khoản 2 Điều 10",
+     "intervals": [
+      [
+       "2016-02-15",
+       null
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác."
+   }
+  },
+  "provision:834d699a-df54-11f0-9a69-b14ee0870a7b|2016-06-30|hybrid": {
+   "question": "Trường hợp một ngân hàng muốn nhận ủy thác, điều kiện về nguồn lực phục vụ công việc được đặt ra như thế nào?",
+   "as_of": "2016-06-30",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 2,
+     "unit_id": "asis:provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+     "provision_id": "provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "4. Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác.",
+     "cited": true,
+     "law_id": "30/2014/TT-NHNN",
+     "title": "Thông tư số 30/2014/TT-NHNN Quy định về ủy thác và nhận ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+     "location": "Khoản 4 Điều 8",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 1,
+     "unit_id": "asis:provision:8c0d5b88-eb72-11f0-a887-0d794bd64b38",
+     "provision_id": "provision:8c0d5b88-eb72-11f0-a887-0d794bd64b38",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "Điều 10. Điều kiện đối với tổ chức tín dụng, chi nhánh ngân hàng nước ngoài nhận ủy thác để thực hiện cho vay Tổ chức tín dụng, chi nhánh ngân hàng nước ngoài được nhận ủy thác để thực hiện cho vay khi có đủ các điều kiện như sau:",
+     "cited": false,
+     "law_id": "04/2012/TT-NHNN",
+     "title": "Thông tư số 04/2012/TT-NHNN Quy định về nghiệp vụ nhận ủy thác và ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+     "location": "Điều 10",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:provision:89f5fbc0-df42-11f0-ba38-01e5faf40b11",
+     "provision_id": "provision:89f5fbc0-df42-11f0-ba38-01e5faf40b11",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "b) Đối với đơn vị đặt hàng: Căn cứ vào dự toán được cấp có thẩm quyền giao, đơn vị đặt hàng thực hiện rút dự toán để thanh toán cho đơn vị nhận đặt hàng. Căn cứ vào hợp đồng đặt hàng giữa cơ quan đặt hàng với đơn vị nhận đặt hàng: cơ quan đặt hàng thực hiện tạm ứng 50% kinh phí sau khi hợp đồng được ký kết. Sau khi có báo cáo tình hình thực hiện hợp đồng giữa năm, cơ quan đặt hàng tạm ứng tiếp 40% kinh phí theo hợp đồng. Khi hợp đồng được nghiệm thu, thanh lý cơ quan đặt hàng thực hiện thanh toán nốt tương ứng với khối lượng được nghiệm thu thanh toán. Đơn vị làm nhiệm vụ quản lý khai thác và bảo vệ công trình thuỷ lợi chỉ được hỗ trợ trong phạm vi dự toán ngân sách đã được phê duyệt. Trường hợp thực hiện vượt dự toán được duyệt sẽ xử lý theo quy định của Luật ngân sách nhà nước và các quy định hiện hành. Việc cấp phát kinh phí quy định như trên được thực hiện trong điều kiện thời tiết bình thường. Trường hợp thiên tai, bão lụt xảy ra bất thường, đơn vị làm nhiệm vụ quản lý khai thác công trình thuỷ lợi có thể đề nghị cơ quan đặt hàng, cơ quan giao kế hoạch cấp phát tạm ứng kinh phí để khắc phục hậu quả do thiên tai trong phạm vi kế hoạch được giao; đồng thời tổng hợp các khoản thiệt hại báo cáo cơ quan giao kế hoạch xem xét, quyết định. Đơn vị quản lý khai thác công trình thuỷ lợi do cấp nào quản lý thì sử dụng ngân sách cấp đó để giải quyết. Trường hợp ngân sách địa phương khó khăn, UBND các tỉnh, thành phố trực thuộc trung ương báo cáo Bộ Nông nghiệp và Phát triển nông thôn và Bộ Tài chính để tổng hợp báo cáo Thủ tướng Chính phủ xem xét, quyết định.",
+     "cited": false,
+     "law_id": "11/2009/TT-BTC",
+     "title": "Thông tư số 11/2009/TT-BTC Hướng dẫn đặt hàng, giao kế hoạch đối với các đơn vị làm nhiệm vụ quản lý khai thác công trình thuỷ lợi và quy chế quản lý tài chính của công ty nhà nước làm nhiệm vụ quản lý, khai thác công trình thuỷ lợi",
+     "location": "Điểm b khoản 4",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:07f365f0-31cb-11f1-9596-97db7d5cc5f0",
+     "provision_id": "provision:07f365f0-31cb-11f1-9596-97db7d5cc5f0",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "Điều 22. Sửa đổi, bổ sung Điều 25 “Điều 25. Hồ sơ, trình tự đăng ký, xác nhận đăng ký hạn mức nhận ủy thác tạm thời 1. Trong thời gian Thủ tướng Chính phủ chưa phê duyệt tổng hạn mức đầu tư gián tiếp ra nước ngoài trong năm, khi có nhu cầu thực hiện hoạt động nhận ủy thác đầu tư gián tiếp ra nước ngoài, trước ngày 31 tháng 3 hàng năm, tổ chức nhận ủy thác gửi đơn đăng ký hạn mức nhận ủy thác đầu tư tạm thời (theo Phụ lục số 10 ban hành kèm theo Thông tư này) qua đường bưu điện hoặc nộp trực tiếp tại Ngân hàng Nhà nước để đăng ký hạn mức nhận ủy thác tạm thời. Thời hạn kiểm tra tính đầy đủ của hồ sơ là 03 (ba) ngày làm việc kể từ khi Bộ phận Một cửa của Ngân hàng Nhà nước tiếp nhận hồ sơ theo phương thức trực tiếp hoặc qua dịch vụ bưu chính. 2. Trong thời hạn 04 (bốn) ngày làm việc kể từ ngày nhận được đơn đăng ký hạn mức nhận ủy thác đầu tư tạm thời, căn cứ tình hình thực hiện nhận ủy thác đầu tư gián tiếp ra nước ngoài năm trước liền kề của tổ chức nhận ủy thác, trường hợp đủ điều kiện giải quyết, Ngân hàng Nhà nước có văn bản xác nhận (theo mẫu tại Phụ lục số 20 ban hành kèm theo Thông tư này). Trường hợp chưa đủ điều kiện giải quyết, Ngân hàng Nhà nước có văn bản yêu cầu tổ chức nhận ủy thác bổ sung, hoàn thiện hồ sơ. Trường hợp từ chối xác nhận hạn mức nhận ủy thác tạm thời, Ngân hàng Nhà nước có văn bản nêu rõ lý do.”.",
+     "cited": false,
+     "law_id": "78/2025/TT-NHNN",
+     "title": "Thông tư số 78/2025/TT-NHNN sửa đổi, bổ sung, bãi bỏ một số quy định tại các văn bản quy phạm pháp luật trong lĩnh vực quản lý ngoại hối đối với các giao dịch vốn để thực thi phương án cắt giảm, đơn giản hóa thủ tục hành chính",
+     "location": "Điều 22",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": true,
+    "answer": "Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác."
+   }
+  },
+  "provision:834d699a-df54-11f0-9a69-b14ee0870a7b|2016-07-01|vilexgraph": {
+   "question": "Trường hợp một ngân hàng muốn nhận ủy thác, điều kiện về nguồn lực phục vụ công việc được đặt ra như thế nào?",
+   "as_of": "2016-07-01",
+   "system": "vilexgraph",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "\"Xem xét, đánh giá chức năng, phạm vi hoạt động, năng lực quản trị, điều hành, nhân sự, chuyên môn, công nghệ và cơ sở hạ tầng của bên nhận ủy thác để đảm bảo bên nhận ủy thác có đủ khả năng thực hiện hoạt động ủy thác, nhận ủy thác;\"",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "reject",
+    "action": "pass",
+    "checked": 1,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 1,
+     "unit_id": "version:834d68be-df54-11f0-9790-bd86444f8384:1",
+     "provision_id": "provision:834d68be-df54-11f0-9790-bd86444f8384",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "a) Xem xét, đánh giá chức năng, phạm vi hoạt động, năng lực quản trị, điều hành, nhân sự, chuyên môn, công nghệ và cơ sở hạ tầng của bên nhận ủy thác để đảm bảo bên nhận ủy thác có đủ khả năng thực hiện hoạt động ủy thác, nhận ủy thác;",
+     "cited": true,
+     "law_id": "30/2014/TT-NHNN",
+     "title": "Thông tư số 30/2014/TT-NHNN Quy định về ủy thác và nhận ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+     "location": "Điểm a khoản 2 Điều 6",
+     "intervals": [
+      [
+       "2015-01-01",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 2,
+     "unit_id": "version:d5218dac-df57-11f0-858c-972b75c2fdab:1",
+     "provision_id": "provision:d5218dac-df57-11f0-858c-972b75c2fdab",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Tổ chức nhận ủy thác chỉ được chuyển vốn nhận ủy thác đầu tư gián tiếp ra nước ngoài sau khi được Ngân hàng Nhà nước Việt Nam xác nhận đăng ký hạn mức nhận ủy thác.",
+     "cited": false,
+     "law_id": "135/2015/NĐ-CP",
+     "title": "Nghị định số 135/2015/NĐ-CP Quy định về đầu tư gián tiếp ra nước ngoài",
+     "location": "Khoản 2 Điều 12",
+     "intervals": [
+      [
+       "2016-02-15",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 3,
+     "unit_id": "version:0c41fea0-29bf-11f1-9488-b36e92902918:1",
+     "provision_id": "provision:0c41fea0-29bf-11f1-9488-b36e92902918",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "a) Đề án thành lập ngân hàng mô bao gồm các nội dung chính sau đây: - Sự cần thiết và cơ sở pháp lý thành lập ngân hàng mô; - Mục tiêu, chức năng, nhiệm vụ của ngân hàng mô; - Loại hình ngân hàng mô cần thành lập; - Cơ cấu tổ chức của ngân hàng mô; - Các yếu tố cần thiết bảo đảm cho ngân hàng mô hoạt động, trong đó dự kiến về nhân sự, biên chế, kinh phí hoạt động, trụ sở làm việc và trang thiết bị chuyên môn, các phương tiện cần thiết khác của ngân hàng mô; - Lộ trình hoạt động của ngân hàng mô; - Kiến nghị của cơ quan, đơn vị, tổ chức, cá nhân xây dựng đề án thành lập ngân hàng mô.",
+     "cited": false,
+     "law_id": "56/2008/NĐ-CP",
+     "title": "Nghị định số 56/2008/NĐ-CP Quy định về tổ chức, hoạt động của ngân hàng mô và Trung tâm điều phối quốc gia về ghép bộ phận cơ thể người",
+     "location": "Điểm a khoản 1 Điều 4",
+     "intervals": [
+      [
+       "2008-05-26",
+       null
+      ]
+     ],
+     "in_force": true
+    },
+    {
+     "label": 4,
+     "unit_id": "version:d5216728-df57-11f0-afe9-2796cc487940:1",
+     "provision_id": "provision:d5216728-df57-11f0-afe9-2796cc487940",
+     "kind": "version",
+     "ordinal": 1,
+     "text": "2. Tổ chức ủy thác (trừ ngân hàng thương mại và công ty tài chính tổng hợp) chỉ được sử dụng ngoại tệ tự có trên tài khoản để thực hiện đầu tư gián tiếp ra nước ngoài thông qua hình thức ủy thác cho tổ chức nhận ủy thác.",
+     "cited": false,
+     "law_id": "135/2015/NĐ-CP",
+     "title": "Nghị định số 135/2015/NĐ-CP Quy định về đầu tư gián tiếp ra nước ngoài",
+     "location": "Khoản 2 Điều 10",
+     "intervals": [
+      [
+       "2016-02-15",
+       null
+      ]
+     ],
+     "in_force": true
+    }
+   ],
+   "gold": {
+    "answerable": false,
+    "answer": null
+   }
+  },
+  "provision:834d699a-df54-11f0-9a69-b14ee0870a7b|2016-07-01|hybrid": {
+   "question": "Trường hợp một ngân hàng muốn nhận ủy thác, điều kiện về nguồn lực phục vụ công việc được đặt ra như thế nào?",
+   "as_of": "2016-07-01",
+   "system": "hybrid",
+   "source": "saved",
+   "state": "in_force",
+   "answer": "Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác.",
+   "message": "Đã truy xuất và sinh câu trả lời.",
+   "verification": {
+    "mode": "off",
+    "action": "off",
+    "checked": 0,
+    "invalid": [],
+    "cause": null
+   },
+   "evidence": [
+    {
+     "label": 2,
+     "unit_id": "asis:provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+     "provision_id": "provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "4. Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác.",
+     "cited": true,
+     "law_id": "30/2014/TT-NHNN",
+     "title": "Thông tư số 30/2014/TT-NHNN Quy định về ủy thác và nhận ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+     "location": "Khoản 4 Điều 8",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 1,
+     "unit_id": "asis:provision:8c0d5b88-eb72-11f0-a887-0d794bd64b38",
+     "provision_id": "provision:8c0d5b88-eb72-11f0-a887-0d794bd64b38",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "Điều 10. Điều kiện đối với tổ chức tín dụng, chi nhánh ngân hàng nước ngoài nhận ủy thác để thực hiện cho vay Tổ chức tín dụng, chi nhánh ngân hàng nước ngoài được nhận ủy thác để thực hiện cho vay khi có đủ các điều kiện như sau:",
+     "cited": false,
+     "law_id": "04/2012/TT-NHNN",
+     "title": "Thông tư số 04/2012/TT-NHNN Quy định về nghiệp vụ nhận ủy thác và ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+     "location": "Điều 10",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 3,
+     "unit_id": "asis:provision:89f5fbc0-df42-11f0-ba38-01e5faf40b11",
+     "provision_id": "provision:89f5fbc0-df42-11f0-ba38-01e5faf40b11",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "b) Đối với đơn vị đặt hàng: Căn cứ vào dự toán được cấp có thẩm quyền giao, đơn vị đặt hàng thực hiện rút dự toán để thanh toán cho đơn vị nhận đặt hàng. Căn cứ vào hợp đồng đặt hàng giữa cơ quan đặt hàng với đơn vị nhận đặt hàng: cơ quan đặt hàng thực hiện tạm ứng 50% kinh phí sau khi hợp đồng được ký kết. Sau khi có báo cáo tình hình thực hiện hợp đồng giữa năm, cơ quan đặt hàng tạm ứng tiếp 40% kinh phí theo hợp đồng. Khi hợp đồng được nghiệm thu, thanh lý cơ quan đặt hàng thực hiện thanh toán nốt tương ứng với khối lượng được nghiệm thu thanh toán. Đơn vị làm nhiệm vụ quản lý khai thác và bảo vệ công trình thuỷ lợi chỉ được hỗ trợ trong phạm vi dự toán ngân sách đã được phê duyệt. Trường hợp thực hiện vượt dự toán được duyệt sẽ xử lý theo quy định của Luật ngân sách nhà nước và các quy định hiện hành. Việc cấp phát kinh phí quy định như trên được thực hiện trong điều kiện thời tiết bình thường. Trường hợp thiên tai, bão lụt xảy ra bất thường, đơn vị làm nhiệm vụ quản lý khai thác công trình thuỷ lợi có thể đề nghị cơ quan đặt hàng, cơ quan giao kế hoạch cấp phát tạm ứng kinh phí để khắc phục hậu quả do thiên tai trong phạm vi kế hoạch được giao; đồng thời tổng hợp các khoản thiệt hại báo cáo cơ quan giao kế hoạch xem xét, quyết định. Đơn vị quản lý khai thác công trình thuỷ lợi do cấp nào quản lý thì sử dụng ngân sách cấp đó để giải quyết. Trường hợp ngân sách địa phương khó khăn, UBND các tỉnh, thành phố trực thuộc trung ương báo cáo Bộ Nông nghiệp và Phát triển nông thôn và Bộ Tài chính để tổng hợp báo cáo Thủ tướng Chính phủ xem xét, quyết định.",
+     "cited": false,
+     "law_id": "11/2009/TT-BTC",
+     "title": "Thông tư số 11/2009/TT-BTC Hướng dẫn đặt hàng, giao kế hoạch đối với các đơn vị làm nhiệm vụ quản lý khai thác công trình thuỷ lợi và quy chế quản lý tài chính của công ty nhà nước làm nhiệm vụ quản lý, khai thác công trình thuỷ lợi",
+     "location": "Điểm b khoản 4",
+     "intervals": [],
+     "in_force": null
+    },
+    {
+     "label": 4,
+     "unit_id": "asis:provision:07f365f0-31cb-11f1-9596-97db7d5cc5f0",
+     "provision_id": "provision:07f365f0-31cb-11f1-9596-97db7d5cc5f0",
+     "kind": "provision",
+     "ordinal": null,
+     "text": "Điều 22. Sửa đổi, bổ sung Điều 25 “Điều 25. Hồ sơ, trình tự đăng ký, xác nhận đăng ký hạn mức nhận ủy thác tạm thời 1. Trong thời gian Thủ tướng Chính phủ chưa phê duyệt tổng hạn mức đầu tư gián tiếp ra nước ngoài trong năm, khi có nhu cầu thực hiện hoạt động nhận ủy thác đầu tư gián tiếp ra nước ngoài, trước ngày 31 tháng 3 hàng năm, tổ chức nhận ủy thác gửi đơn đăng ký hạn mức nhận ủy thác đầu tư tạm thời (theo Phụ lục số 10 ban hành kèm theo Thông tư này) qua đường bưu điện hoặc nộp trực tiếp tại Ngân hàng Nhà nước để đăng ký hạn mức nhận ủy thác tạm thời. Thời hạn kiểm tra tính đầy đủ của hồ sơ là 03 (ba) ngày làm việc kể từ khi Bộ phận Một cửa của Ngân hàng Nhà nước tiếp nhận hồ sơ theo phương thức trực tiếp hoặc qua dịch vụ bưu chính. 2. Trong thời hạn 04 (bốn) ngày làm việc kể từ ngày nhận được đơn đăng ký hạn mức nhận ủy thác đầu tư tạm thời, căn cứ tình hình thực hiện nhận ủy thác đầu tư gián tiếp ra nước ngoài năm trước liền kề của tổ chức nhận ủy thác, trường hợp đủ điều kiện giải quyết, Ngân hàng Nhà nước có văn bản xác nhận (theo mẫu tại Phụ lục số 20 ban hành kèm theo Thông tư này). Trường hợp chưa đủ điều kiện giải quyết, Ngân hàng Nhà nước có văn bản yêu cầu tổ chức nhận ủy thác bổ sung, hoàn thiện hồ sơ. Trường hợp từ chối xác nhận hạn mức nhận ủy thác tạm thời, Ngân hàng Nhà nước có văn bản nêu rõ lý do.”.",
+     "cited": false,
+     "law_id": "78/2025/TT-NHNN",
+     "title": "Thông tư số 78/2025/TT-NHNN sửa đổi, bổ sung, bãi bỏ một số quy định tại các văn bản quy phạm pháp luật trong lĩnh vực quản lý ngoại hối đối với các giao dịch vốn để thực thi phương án cắt giảm, đơn giản hóa thủ tục hành chính",
+     "location": "Điều 22",
+     "intervals": [],
+     "in_force": null
+    }
+   ],
+   "gold": {
+    "answerable": false,
+    "answer": null
+   }
+  }
+ },
+ "provisions": {
+  "provision:3b990912-df39-11f0-a392-ad99396558e6": {
+   "provision_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+   "law_id": "23/2020/NĐ-CP",
+   "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+   "location": "Khoản 1 Điều 9",
+   "document": {
+    "law_id": "23/2020/NĐ-CP",
+    "title": "Nghị định số 23/2020/NĐ-CP Quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông",
+    "effective_from": "2020-04-10",
+    "effective_to": null
+   },
+   "versions": [
+    {
+     "ordinal": 1,
+     "text": "1. Thời gian được phép hoạt động khai thác trong ngày, từ 7 giờ sáng đến 5 giờ chiều, không được khai thác ban đêm; quy định về thời gian khai thác trong năm.",
+     "local": [
+      "2020-04-10",
+      "2025-03-01"
+     ],
+     "effective": [
+      [
+       "2020-04-10",
+       "2025-03-01"
+      ]
+     ],
+     "ended_by": null
+    },
+    {
+     "ordinal": 2,
+     "text": "1. Thời gian được phép hoạt động khai thác trong ngày, từ 5 giờ đến 19 giờ; quy định về thời gian khai thác trong năm.",
+     "local": [
+      "2025-03-01",
+      null
+     ],
+     "effective": [
+      [
+       "2025-03-01",
+       null
+      ]
+     ],
+     "ended_by": null
+    }
+   ],
+   "events": [
+    {
+     "actor_number": "10/2025/NĐ-CP",
+     "operation": "amend",
+     "effective_on": "2025-03-01",
+     "status": "auto_accepted"
+    }
+   ]
+  },
+  "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4": {
+   "provision_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+   "law_id": "62/2015/NĐ-CP",
+   "title": "Nghị định số 62/2015/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+   "location": "Khoản 1 Điều 13",
+   "document": {
+    "law_id": "62/2015/NĐ-CP",
+    "title": "Nghị định số 62/2015/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án dân sự",
+    "effective_from": "2015-09-01",
+    "effective_to": "2026-07-01"
+   },
+   "versions": [
+    {
+     "ordinal": 1,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật Thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí cần thiết, trừ trường hợp quy định tại Khoản 4 Điều 24 Nghị định này. Trường hợp người phải thi hành án chỉ có một tài sản duy nhất lớn hơn nhiều lần so với nghĩa vụ phải thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản thì Chấp hành viên vẫn có quyền áp dụng biện pháp bảo đảm, cưỡng chế để thi hành án.",
+     "local": [
+      "2015-09-01",
+      "2020-05-01"
+     ],
+     "effective": [
+      [
+       "2015-09-01",
+       "2020-05-01"
+      ]
+     ],
+     "ended_by": null
+    },
+    {
+     "ordinal": 2,
+     "text": "1. Chấp hành viên căn cứ vào nội dung bản án, quyết định; quyết định thi hành án; tính chất, mức độ, nghĩa vụ thi hành án; điều kiện của người phải thi hành án; yêu cầu bằng văn bản của đương sự và tình hình thực tế của địa phương để lựa chọn việc áp dụng các biện pháp bảo đảm, biện pháp cưỡng chế thi hành án thích hợp. Chấp hành viên được áp dụng biện pháp bảo đảm, biện pháp cưỡng chế thi hành án trong trường hợp thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời theo quy định tại Điều 130 Luật thi hành án dân sự. Việc áp dụng biện pháp bảo đảm, cưỡng chế thi hành án phải tương ứng với nghĩa vụ của người phải thi hành án và các chi phí thi hành án theo quy định của pháp luật, trừ trường hợp tài sản duy nhất của người phải thi hành án lớn hơn nhiều lần so với nghĩa vụ thi hành án mà tài sản đó không thể phân chia được hoặc việc phân chia làm giảm đáng kể giá trị của tài sản; tài sản bảo đảm đã được bản án, quyết định tuyên xử lý để thi hành án hoặc trường hợp quy định tại khoản 4 Điều 24 Nghị định này. Trường hợp đương sự, người đang quản lý, sử dụng, bảo quản tài sản không thực hiện theo yêu cầu của Chấp hành viên thì tùy từng trường hợp cụ thể mà Chấp hành viên tổ chức cưỡng chế mở khóa, mở gói; buộc ra khỏi nhà, công trình xây dựng, tài sản gắn liền với đất hoặc các biện pháp cần thiết khác để kiểm tra hiện trạng, thẩm định giá, bán đấu giá tài sản hoặc giao tài sản cho cá nhân, tổ chức khác bảo quản theo quy định của pháp luật. Trường hợp sau khi áp dụng biện pháp cưỡng chế mà không thực hiện được việc giao bảo quản đối với tài sản theo quy định tại Điều 58 Luật thi hành án dân sự thì Thủ trưởng cơ quan thi hành án dân sự có văn bản đề nghị Ủy ban nhân dân cấp xã phối hợp, hỗ trợ bảo quản trong thời gian chưa xử lý được tài sản.",
+     "local": [
+      "2020-05-01",
+      null
+     ],
+     "effective": [
+      [
+       "2020-05-01",
+       "2026-07-01"
+      ]
+     ],
+     "ended_by": "document"
+    }
+   ],
+   "events": [
+    {
+     "actor_number": "33/2020/NĐ-CP",
+     "operation": "amend",
+     "effective_on": "2020-05-01",
+     "status": "auto_accepted"
+    }
+   ]
+  },
+  "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b": {
+   "provision_id": "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+   "law_id": "02/2018/TT-BVHTTDL",
+   "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+   "location": "Điểm c khoản 1 Điều 3",
+   "document": {
+    "law_id": "02/2018/TT-BVHTTDL",
+    "title": "Thông tư số 02/2018/TT-BVHTTDL Quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Karate",
+    "effective_from": "2018-03-05",
+    "effective_to": null
+   },
+   "versions": [
+    {
+     "ordinal": 1,
+     "text": "c) Có bảng nội quy quy định những nội dung chủ yếu sau: Đối tượng được phép tham gia tập luyện, trang phục khi tập luyện, giờ luyện tập, biện pháp đảm bảo an toàn khi tập luyện.",
+     "local": [
+      "2018-03-05",
+      "2025-12-26"
+     ],
+     "effective": [
+      [
+       "2018-03-05",
+       "2025-12-26"
+      ]
+     ],
+     "ended_by": null
+    }
+   ],
+   "events": [
+    {
+     "actor_number": "21/2025/TT-BVHTTDL",
+     "operation": "repeal",
+     "effective_on": "2025-12-26",
+     "status": "auto_accepted"
+    }
+   ]
+  },
+  "provision:834d699a-df54-11f0-9a69-b14ee0870a7b": {
+   "provision_id": "provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+   "law_id": "30/2014/TT-NHNN",
+   "title": "Thông tư số 30/2014/TT-NHNN Quy định về ủy thác và nhận ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+   "location": "Khoản 4 Điều 8",
+   "document": {
+    "law_id": "30/2014/TT-NHNN",
+    "title": "Thông tư số 30/2014/TT-NHNN Quy định về ủy thác và nhận ủy thác của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài",
+    "effective_from": "2015-01-01",
+    "effective_to": null
+   },
+   "versions": [
+    {
+     "ordinal": 1,
+     "text": "4. Bên nhận ủy thác có cơ sở vật chất, mạng lưới và đội ngũ cán bộ có trình độ, chuyên môn, kỹ thuật để đảm bảo thực hiện nội dung ủy thác.",
+     "local": [
+      "2015-01-01",
+      null
+     ],
+     "effective": [
+      [
+       "2015-01-01",
+       "2016-07-01"
+      ]
+     ],
+     "ended_by": "ancestor"
+    }
+   ],
+   "events": [
+    {
+     "actor_number": "14/2016/TT-NHNN",
+     "operation": "repeal",
+     "effective_on": "2016-07-01",
+     "status": "auto_accepted"
+    }
+   ]
+  }
+ }
+}

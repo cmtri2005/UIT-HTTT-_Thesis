@@ -22,15 +22,15 @@ main configuration, `off` is ablation A3):
 unanswerable row for the wrong reason (ADR 0003 §3; generate.py).
 
 Retrieval and expansion (`graphx.py`) both apply the system's own tier, and the
-Verifier uses that same tier, so for the proposed system nothing shown can be
-invalid and the Verifier is a no-op by construction. That is a property of the
-design, not a defect: it is a safety net, and it only bites when the two tiers
-differ (an ablation, or a hand-built system). `Verdict.checked` makes the no-op
-visible, and the report must say so rather than credit the Verifier with a gain.
+Verifier uses that same tier, so the proposed system's resolved, shown citations
+already pass the temporal predicate. Missing, unresolved and unshown citations
+remain separate failure modes and cannot receive a pass. Report those outcomes
+separately from temporal interventions; matching-tier filtering does not establish
+an independent temporal gain from the Verifier.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .generate import Answer
 from .temporal import in_force, windows_for
@@ -73,6 +73,12 @@ def verify(corpus, *, mode: str, tier: str, as_of: str, units, answer: Answer,
     """
     if mode == "off":
         return answer, Verdict("off", "off")
+    shown = {u.unit_id for u in units}
+    problem = _citation_problem(answer, shown)
+    if problem:
+        if mode == "warn":
+            return answer, Verdict(mode, "flagged", len(answer.citations), cause=problem)
+        return _abstain(answer, mode, len(answer.citations), (), problem)
     bad = invalid_units(corpus, tier, as_of, answer.citations)
     checked = len(answer.citations)
     if not bad:
@@ -81,17 +87,30 @@ def verify(corpus, *, mode: str, tier: str, as_of: str, units, answer: Answer,
         return answer, Verdict(mode, "flagged", checked, bad)
 
     # reject: one retry on the evidence that survives the tier.
-    shown = [u.unit_id for u in units]
     refused = set(invalid_units(corpus, tier, as_of, shown))
     kept = [u for u in units if u.unit_id not in refused]
     if not kept:
         return _abstain(answer, mode, checked, bad, "no_valid_evidence")
     second = regenerate(kept)
+    if _citation_problem(second, {u.unit_id for u in kept}):
+        return _abstain(second, mode, checked, bad, "invalid_citations_after_regeneration")
     if invalid_units(corpus, tier, as_of, second.citations):
         return _abstain(second, mode, checked, bad, "invalid_after_regeneration")
     return second, Verdict(mode, "regenerated", checked, bad)
 
 
 def _abstain(answer: Answer, mode: str, checked: int, bad, cause: str):
-    empty = Answer("", True, (), answer.raw, answer.provider, answer.model, answer.cached)
+    empty = replace(answer, text="", answerable=True, citations=(), abstention_reason=cause)
     return empty, Verdict(mode, "abstained", checked, bad, cause)
+
+
+def _citation_problem(answer: Answer, shown: set[str]) -> str | None:
+    if answer.abstention_reason:
+        return answer.abstention_reason
+    if answer.citation_errors:
+        return "unresolved_citations"
+    if not answer.citations:
+        return "missing_citations"
+    if not set(answer.citations) <= shown:
+        return "citation_not_in_evidence"
+    return None

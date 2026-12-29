@@ -30,6 +30,8 @@ from pathlib import Path
 
 from .. import llm
 
+GENERATION_POLICY = "grounded-v2"
+
 SYSTEM = """Bạn là trợ lý pháp luật Việt Nam. Bạn trả lời câu hỏi về nội dung quy định \
 tại MỘT MỐC THỜI GIAN cụ thể.
 
@@ -119,6 +121,8 @@ class Answer:
     cached: bool = False
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
+    citation_errors: tuple[str, ...] = ()
+    abstention_reason: str | None = None
 
 
 def validity_line(windows) -> str:
@@ -129,7 +133,8 @@ def validity_line(windows) -> str:
 
 
 def build_prompt(question: str, as_of: str, units, *, with_context: bool,
-                 repeal_notes=(), validity=None) -> tuple[str, str, list[str]]:
+                 repeal_notes=(), validity=None,
+                 allow_model_knowledge: bool = False) -> tuple[str, str, list[str]]:
     """The two messages, and the unit id each `[n]` stands for.
 
     `validity` maps a unit id to its windows; when given, each block ends with them.
@@ -147,7 +152,9 @@ def build_prompt(question: str, as_of: str, units, *, with_context: bool,
              if note.unit_id in ids]
     if lines:
         user += REPEAL_NOTES + "\n".join(lines)
-    return (SYSTEM if blocks else SYSTEM_NO_EVIDENCE), user, ids
+    if allow_model_knowledge and blocks:
+        raise ValueError("model-knowledge mode is only for B1 without evidence")
+    return (SYSTEM_NO_EVIDENCE if allow_model_knowledge else SYSTEM), user, ids
 
 
 def parse(raw: str, ids: list[str]) -> tuple[str, bool, tuple[str, ...]]:
@@ -190,9 +197,26 @@ def _last(pattern: re.Pattern, raw: str):
     return found[-1] if found else None
 
 
-def format_ok(raw: str, citations: tuple[str, ...], *, has_evidence: bool) -> bool:
+def citation_errors(raw: str, ids: list[str]) -> tuple[str, ...]:
+    """Keep unresolved labels visible without changing the historical parse contract."""
+    line = _last(_CITES, raw)
+    if line is None:
+        return ("missing_citation_field",)
+    tags = _TAG.findall(line.group(1))
+    if not tags:
+        return ("missing_citations" if not line.group(1).strip() else "unresolved_citation",)
+    errors = [f"unresolved_label:[{tag}]" for tag in tags if not 1 <= int(tag) <= len(ids)]
+    # A written reference or a malformed tag alongside valid tags must not vanish.
+    residue = _TAG.sub("", line.group(1)).strip(" ,;.\t")
+    if residue:
+        errors.append("unresolved_citation")
+    return tuple(dict.fromkeys(errors))
+
+
+def format_ok(raw: str, citations: tuple[str, ...], *, has_evidence: bool,
+              errors: tuple[str, ...] = ()) -> bool:
     """B1 gate: required fields, plus a usable citation when evidence was supplied."""
-    return bool(_ANSWER.search(raw) and _last(_FORCE, raw) and _last(_CITES, raw)
+    return bool(not errors and _ANSWER.search(raw) and _last(_FORCE, raw) and _last(_CITES, raw)
                 and (not has_evidence or citations))
 
 
@@ -256,10 +280,16 @@ class Cache:
 def answer(question: str, as_of: str, units, *, with_context: bool = True,
            provider: str | None = None, model: str | None = None,
            cache: Cache | None = None, repeal_notes=(), temperature: float = 0.0,
-           max_tokens: int = 4096, effort: str | None = None, **kwargs) -> Answer:
+           max_tokens: int = 4096, effort: str | None = None,
+           allow_model_knowledge: bool = False, **kwargs) -> Answer:
     """One answer for one (question, t). Never receives a gold field."""
     system, user, ids = build_prompt(question, as_of, units, with_context=with_context,
-                                     repeal_notes=repeal_notes)
+                                     repeal_notes=repeal_notes,
+                                     allow_model_knowledge=allow_model_knowledge)
+    if not ids and not allow_model_knowledge:
+        return Answer("", True, (), "TRẢ LỜI:\nHIỆU LỰC: không rõ\nCĂN CỨ:",
+                      "none", "none", prompt_tokens=0, completion_tokens=0,
+                      citation_errors=("missing_citations",), abstention_reason="no_evidence")
     if cache is not None and cache.db is not None:
         # A missing explicit model is not a stable identity: .env may have changed.
         provider = llm.pick(provider)
@@ -281,4 +311,5 @@ def answer(question: str, as_of: str, units, *, with_context: bool = True,
             cache.put(key, used_provider, used_model, raw)
     text, answerable, citations = parse(raw, ids)
     return Answer(text, answerable, citations, raw, used_provider, used_model, cached,
-                  prompt_tokens, completion_tokens)
+                  prompt_tokens, completion_tokens,
+                  citation_errors=() if allow_model_knowledge else citation_errors(raw, ids))

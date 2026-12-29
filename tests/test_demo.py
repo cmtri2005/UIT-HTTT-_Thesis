@@ -45,3 +45,25 @@ def test_demo_rejects_invalid_date_before_retrieval():
     with pytest.raises(ValueError):
         demo.handle_request({'question': 'q', 'as_of': '2021-02-30'}, spec=get('proposed2'),
                             corpus=None, search=lambda *a: pytest.fail('retrieval must not run'))
+
+
+def test_demo_empty_retrieval_abstains_without_provider_call(corpus, monkeypatch):
+    monkeypatch.setattr(llm, "complete", lambda *a, **kw: pytest.fail("must not call model without evidence"))
+    result = demo.handle_request({'question': 'q', 'as_of': '2021-01-01'},
+                                 spec=get('proposed2'), corpus=corpus, search=lambda *a: [])
+    assert result['answer']['text'] == ''
+    assert result['verification']['action'] == 'abstained'
+    assert result['verification']['cause'] == 'no_evidence'
+    assert 'Chưa đủ căn cứ' in result['status']
+    assert result['answer_display'] == result['status']
+
+
+def test_demo_does_not_display_raw_answer_after_verifier_abstains(corpus):
+    uid = f'version:{CLAUSE.split(":")[1]}:1'
+    result = demo.handle_request({'question': 'q', 'as_of': '2021-01-01'},
+                                 spec=get('proposed2'), corpus=corpus, search=lambda *a: [Hit(uid)],
+                                 generator=lambda *a, **kw: Answer('unsupported', True, (),
+                                                                  'unsupported raw', 'fake', 'fake'))
+    assert result['answer']['raw'] == 'unsupported raw'  # retained for audit, never displayed as a passed answer
+    assert result['verification']['action'] == 'abstained'
+    assert 'unsupported' not in result['answer_display']

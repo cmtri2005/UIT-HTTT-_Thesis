@@ -9,7 +9,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4"]
+dev = ["pytest>=7.4", "numpy>=1.24", "openpyxl>=3.1"]
+review = ["openpyxl>=3.1"]
 # pymilvus is pinned to the server in docker-compose.yml (Milvus v2.4.15)
 graph = ["neo4j>=5.24", "pymilvus>=2.4,<2.5"]
 embed = ["sentence-transformers>=3.0", "pyvi>=0.1.1"]

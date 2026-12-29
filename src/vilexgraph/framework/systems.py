@@ -54,6 +54,8 @@ class SystemSpec:
     note: str = ""
     repeal_note: bool = False         # graph-derived repeal links in the user prompt (X2)
     validity_note: bool = False       # each unit's propagated windows printed in the prompt (post hoc, 13/11)
+    query_expansion: bool = False     # RAG-Fusion rewrites + HyDE passage, fused by RRF (expansion.py, post hoc 01/12)
+    ppr: bool = False                 # HippoRAG-style Personalized PageRank over the provision graph (post hoc 01/12)
 
     def __post_init__(self) -> None:
         if self.temporal not in TIERS:
@@ -79,6 +81,11 @@ class SystemSpec:
             raise SystemError_(f"{self.name}: rel_up needs tier propagated")
         if self.expand and self.expand_edges == "none":
             raise SystemError_(f"{self.name}: expand={self.expand} needs an edge set")
+        if self.query_expansion and not (self.lexical and self.dense):
+            raise SystemError_(f"{self.name}: query expansion is defined over the hybrid retriever")
+        # PPR ranks the asis graph with no date: a non-temporal graph-query baseline by construction.
+        if self.ppr and (self.layer != "asis" or self.temporal != "none" or self.expand):
+            raise SystemError_(f"{self.name}: ppr needs layer 'asis', tier 'none' and no other expansion")
 
     @property
     def retrieves(self) -> bool:

@@ -315,5 +315,7 @@ def align(tree: list[dict], html: str) -> Alignment:
     if not matches:
         return Alignment("id", texts, len(nodes))
     joined = align_by_id(nodes, paragraphs, stops=frozenset(matches.values()))
-    filled = {nid: paragraphs[i].text for nid, i in matches.items()}
+    # Marker-filled nodes need the same continuation boundaries as a wholly
+    # id-less body. Exact-id anchors also stop a marker's paragraph run.
+    filled = align_by_marker(nodes, paragraphs, anchors)
     return Alignment("id+marker", {**filled, **joined}, len(nodes))

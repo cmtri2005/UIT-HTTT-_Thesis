@@ -1,6 +1,30 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 *.egg-info/
 .env
 data/derived/
+
+# Corpus of the 7.0.0 package (171 MB): kept on disk, not in git; same files as the public release repo
+data/benchmark/public_release_v7/corpus/
+
+# Rebuildable corpus bytes for the separately audited candidate.
+data/benchmark/public_release_v7_audit_candidate/corpus/*.xz
+data/benchmark/public_release_v7_resolved_candidate/corpus/*.xz
+data/benchmark/.public_release_v7_audit_candidate-*/
+
+# Disposable LaTeX build files; keep PDF, TeX, BibTeX sources and run logs.
+docs/paper/**/*.aux
+docs/paper/**/*.out
+docs/paper/**/*.toc
+docs/paper/**/*.fls
+docs/paper/**/*.fdb_latexmk
+docs/paper/**/*.xdv
+docs/paper/**/*.blg
+docs/paper/**/*.bcf
+docs/paper/**/*.run.xml
+docs/paper/**/*.synctex.gz
+docs/paper/**/main.log

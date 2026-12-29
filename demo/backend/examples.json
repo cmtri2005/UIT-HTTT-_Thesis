@@ -1,0 +1,42 @@
+[
+  {
+    "lineage_id": "provision:3b990912-df39-11f0-a392-ad99396558e6",
+    "title": "Khung giờ khai thác cát, sỏi",
+    "group": "Khoản được sửa đổi",
+    "dates": [
+      "2025-02-28",
+      "2025-03-01"
+    ],
+    "question": "Theo quy định về quản lý cát, sỏi lòng sông và bảo vệ lòng, bờ, bãi sông, khung giờ mà giấy phép cho phép tiến hành khai thác được ấn định thế nào?"
+  },
+  {
+    "lineage_id": "provision:2353d00c-e160-11f0-a9c8-ff234593e2d4",
+    "title": "Cưỡng chế thi hành án dân sự",
+    "group": "Khoản được sửa đổi",
+    "dates": [
+      "2020-04-30",
+      "2020-05-01"
+    ],
+    "question": "Khi Chấp hành viên áp dụng biện pháp bảo đảm hoặc cưỡng chế thi hành án dân sự, mức độ áp dụng phải tương xứng với những khoản nào và được vượt quá trong những trường hợp nào?"
+  },
+  {
+    "lineage_id": "provision:24019d6a-df3d-11f0-a92e-cd3d70f1b84b",
+    "title": "Bảng nội quy môn Karate",
+    "group": "Quy định bị bãi bỏ",
+    "dates": [
+      "2025-12-25",
+      "2025-12-26"
+    ],
+    "question": "Khi chuẩn bị cơ sở vật chất cho môn Karate, đơn vị tổ chức phải đưa những thông tin gì vào bảng nội quy?"
+  },
+  {
+    "lineage_id": "provision:834d699a-df54-11f0-9a69-b14ee0870a7b",
+    "title": "Điều kiện nhận ủy thác của ngân hàng",
+    "group": "Điều cấp trên bị bãi bỏ",
+    "dates": [
+      "2016-06-30",
+      "2016-07-01"
+    ],
+    "question": "Trường hợp một ngân hàng muốn nhận ủy thác, điều kiện về nguồn lực phục vụ công việc được đặt ra như thế nào?"
+  }
+]

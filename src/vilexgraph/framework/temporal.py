@@ -34,6 +34,10 @@ from __future__ import annotations
 TIERS = ("none", "document", "version", "propagated")
 LAYER_B_ONLY = ("version", "propagated")
 
+# Instruction effects begin on their own event date and persist after the
+# acting document lapses. Unknown dates are not replaced by the actor's date.
+INSTRUCTION_STARTED = "u.instruction_from IS NOT NULL AND u.instruction_from <= ?"
+
 # `u` is the units row, `d` the joined documents row — see retrieve.py's base query.
 _DOCUMENT = ("d.effective_from IS NOT NULL AND d.effective_from <= ?"
              " AND (d.effective_to IS NULL OR ? < d.effective_to)")
@@ -57,6 +61,11 @@ def predicate(tier: str, as_of: str) -> tuple[str, list[str]]:
         raise TierError(f"unknown tier {tier!r}; known: {', '.join(TIERS)}")
     if tier == "none":
         return "", []
+    if tier == "document":
+        # Layer A also contains instructions whose own commencement can be
+        # deferred. Use the same event-date rule as expansion and verification.
+        return (f"((u.kind='instruction' AND ({INSTRUCTION_STARTED})) OR "
+                f"(u.kind!='instruction' AND ({_DOCUMENT})))", [as_of, as_of, as_of])
     parts, params = [_DOCUMENT], [as_of, as_of]
     if tier == "version":
         parts.append(_LOCAL)
@@ -80,22 +89,22 @@ def in_force(windows, as_of: str) -> bool:
 def windows_for(corpus, unit_id: str, tier: str) -> list[tuple[str | None, str | None]]:
     """The windows `tier` would consult for one unit — for the Verifier and for tests.
 
-    An instruction unit has no version window, so every temporal tier judges it
-    by its acting document — the same rule expansion admits it by (graphx).
+    An instruction unit uses its own event commencement at every temporal tier,
+    including a deferred date. Its effect can outlive the acting document.
     """
     if tier not in TIERS:
         raise TierError(f"unknown tier {tier!r}; known: {', '.join(TIERS)}")
     if tier == "none":
         return [(None, None)]
     row = corpus.db.execute(
-        "SELECT u.local_from, u.local_to, d.effective_from, d.effective_to, u.kind"
+        "SELECT u.local_from, u.local_to, d.effective_from, d.effective_to, u.kind, u.instruction_from"
         " FROM units u LEFT JOIN documents d ON d.document_id = u.document_id"
         " WHERE u.unit_id = ?", (unit_id,)).fetchone()
     if row is None:
         return []
-    local_from, local_to, doc_from, doc_to, kind = tuple(row)
+    local_from, local_to, doc_from, doc_to, kind, instruction_from = tuple(row)
     if kind == "instruction":           # effect outlives the acting document (graphx.Graph.rel)
-        return [(doc_from, None)]
+        return [(instruction_from, None)]
     if tier == "document":
         return [(doc_from, doc_to)]
     if tier == "version":
